@@ -1,0 +1,10 @@
+1003,D,1,24,F,before
+1009,B,2,22,P,before
+1015,A2,1,24,G,after
+1021,A1,1,24,I,after
+1027,C,1,24,I,after
+1033,B,2,24,P,before
+1039,A2,0,22,P,before
+1045,A1,0,24,F,after
+1051,A2,2,24,F,before
+1057,D,2,22,G,before
