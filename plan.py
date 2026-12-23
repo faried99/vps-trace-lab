@@ -1,7 +1,7 @@
 """Run list: python3 plan.py dev|main|control SHARD SHARDS"""
 import random,sys,itertools
 def plan(kind):
-    base,reps={'dev':(1000,4),'main':(20000,30),'control':(90000,30)}[kind];r=random.Random(base);o=[]
+    base,reps={'dev':(1000,8),'main':(20000,30),'control':(90000,30)}[kind];r=random.Random(base);o=[]
     combos=list(itertools.product(['22','24'],'PGFI',['before','after']))
     cells=[('E',0)] if kind=='control' else [(p,t) for p in('A1','A2','B','C','D') for t in(0,1,2)]
     pool=[]
