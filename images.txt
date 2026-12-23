@@ -1,0 +1,2 @@
+22 j.img 3500M https://cloud-images.ubuntu.com/minimal/releases/jammy/release/ubuntu-22.04-minimal-cloudimg-amd64.img c6a20ae560937359db570f9cd8e2be69671c3344eba122796ef769e78fbadd58
+24 n.img 4500M https://cloud-images.ubuntu.com/minimal/releases/noble/release/ubuntu-24.04-minimal-cloudimg-amd64.img 998917f30f02a11770923b651ee0b8526b54096b375981b4b3d1fbf232e59b60

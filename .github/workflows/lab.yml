@@ -1,0 +1,29 @@
+name: lab
+on:
+  workflow_dispatch:
+    inputs: {kind: {default: dev}, shards: {default: "[0,1]"}, n: {default: "2"}}
+  push: {paths: [trigger.json]}
+permissions: {contents: read}
+jobs:
+  conf:
+    runs-on: ubuntu-24.04
+    outputs: {kind: "${{ steps.c.outputs.kind }}", shards: "${{ steps.c.outputs.shards }}", n: "${{ steps.c.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: python3 -c "import json;d=json.load(open('trigger.json'));print('kind='+d['kind']);print('n=%d'%d['n']);print('shards='+json.dumps(list(range(d['n']))))" >> $GITHUB_OUTPUT
+  run:
+    needs: conf
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {shard: "${{ fromJSON(needs.conf.outputs.shards) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils cloud-guest-utils sshpass e2fsprogs fdisk
+          ls -l /dev/kvm; nproc; free -g; df -h .; qemu-system-x86_64 --version
+          time sudo bash setup.sh
+      - run: python3 plan.py ${{ needs.conf.outputs.kind }} ${{ matrix.shard }} ${{ needs.conf.outputs.n }} > list.txt; cat -n list.txt | xargs -P 6 -L 1 sh -c 'sudo python3 run.py out $((5000+$0)) $1'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "${{ needs.conf.outputs.kind }}-${{ matrix.shard }}", path: "out/"}
