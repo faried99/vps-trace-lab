@@ -1,0 +1,43 @@
+Image resized.
+CHANGED: partition=1 start=227328 old: size=4384735 end=4612062 new: size=6940639 end=7167966
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+cloudimg-rootfs: 44359/274176 files (0.1% non-contiguous), 236899/548091 blocks
+resize2fs 1.47.0 (5-Feb-2023)
+Resizing the filesystem on /dev/loop2 to 867579 (4k) blocks.
+The filesystem on /dev/loop2 is now 867579 (4k) blocks long.
+
+Disk img/b22.raw: 3.42 GiB, 3670016000 bytes, 7168000 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: AEA378E2-8ED8-4797-B7E5-7A25A197963A
+
+Device         Start     End Sectors  Size Type
+img/b22.raw1  227328 7167966 6940639  3.3G Linux filesystem
+img/b22.raw14   2048   10239    8192    4M BIOS boot
+img/b22.raw15  10240  227327  217088  106M EFI System
+
+Partition table entries are not in disk order.
+System.map-5.15.0-1116-kvm
+config-5.15.0-1116-kvm
+efi
+grub
+initrd.img
+initrd.img-5.15.0-1116-kvm
+initrd.img.old
+vmlinuz
+vmlinuz-5.15.0-1116-kvm
+vmlinuz.old
+User sessions running outdated binaries:
+ root @ /dev/tty1: agetty[1058]
+ root @ /dev/ttyS0: agetty[1031]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+tune2fs 1.47.0 (5-Feb-2023)
+Setting current mount count to 0
