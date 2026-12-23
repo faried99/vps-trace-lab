@@ -1,0 +1,41 @@
+22 ready 7.002309560775757
+1.766s systemd-networkd-wait-online.service
+ 906ms cloud-init.service
+ 744ms cloud-init-local.service
+ 683ms cloud-final.service
+ 511ms dev-vda1.device
+ 403ms cloud-config.service
+ 317ms boot-efi.mount
+  86ms dev-hugepages.mount
+  84ms dev-mqueue.mount
+  80ms sys-kernel-debug.mount
+  79ms sys-kernel-tracing.mount
+  72ms kmod-static-nodes.service
+  69ms systemd-logind.service
+  63ms systemd-journald.service
+  57ms modprobe@configfs.service
+  56ms systemd-udev-trigger.service
+Startup finished in 550ms (kernel) + 4.959s (userspace) = 5.509s 
+graphical.target reached after 3.962s in userspace
+active
+active
+active
+inactive
+alternatives.log
+apt
+btmp
+cloud-init-output.log
+cloud-init.log
+dist-upgrade
+dpkg.log
+journal
+lastlog
+private
+unattended-upgrades
+wtmp
+ 0 02305a5d756a456d8e17e47958c6f78e Wed 2026-12-23 23:32:04 UTC—Wed 2026-12-23 23:32:10 UTC
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKHHltE+8p53FZmHgkheBHLtunyKrEgp0tLVsILlyzUR collector
+Filesystem state:         clean
+Mount count:              1
+ 
+off 0.6153478622436523 cpu 5.25
