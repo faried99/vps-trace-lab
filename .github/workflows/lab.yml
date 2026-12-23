@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs: {kind: {default: dev}, shards: {default: "[0,1]"}, n: {default: "2"}}
   push: {paths: [trigger.json]}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   conf:
     runs-on: ubuntu-24.04
@@ -25,5 +25,10 @@ jobs:
           time sudo bash setup.sh
       - run: python3 plan.py ${{ needs.conf.outputs.kind }} ${{ matrix.shard }} ${{ needs.conf.outputs.n }} > list.txt; cat -n list.txt | xargs -P 6 -L 1 sh -c 'sudo python3 run.py out $((5000+$0)) $1'
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: {name: "${{ needs.conf.outputs.kind }}-${{ matrix.shard }}", path: "out/"}
+        env: {B: "results/${{ needs.conf.outputs.kind }}-${{ github.run_number }}-${{ matrix.shard }}"}
+        run: |
+          mkdir -p r && cp -r out r/out && cp img/*.log runs/prep*.log list.txt r/ || true
+          (lscpu | head -20; qemu-system-x86_64 --version; uname -r; ls -l /dev/kvm; echo ${{ github.sha }}) > r/host.txt
+          sudo chown -R $USER r; cd r; git init -q -b "$B"; git config user.name lab-bot; git config user.email lab-bot@users.noreply.github.com
+          git add -A; git commit -qm "Results $B"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/$B"
