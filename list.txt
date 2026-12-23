@@ -1,0 +1,15 @@
+90001,E,0,24,P,after
+90003,E,0,22,G,after
+90005,E,0,22,I,after
+90007,E,0,24,F,after
+90009,E,0,22,I,after
+90011,E,0,24,P,before
+90013,E,0,22,I,before
+90015,E,0,22,P,before
+90017,E,0,24,G,before
+90019,E,0,24,F,after
+90021,E,0,24,I,after
+90023,E,0,22,P,after
+90025,E,0,24,P,after
+90027,E,0,22,F,before
+90029,E,0,24,G,after
