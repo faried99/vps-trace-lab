@@ -10,7 +10,8 @@ def spec(sd,path,T,os_,event,when):
     return dict(seed=sd,path=path,T=T,os=os_,event=event,when=when,offset=round(r.uniform(20,240)),
       agent=r.choice(['exec','file','sshadd']),ishut=r.choice(['P','G']),off=round(r.uniform(2,30),1),
       admin=r.random()<.5,adm_lead=round(r.uniform(0,15),1),adm_dur=round(r.uniform(5,40),1),
-      login=round(r.uniform(3,30),1),dpre=round(r.uniform(1,10),1),dpost=round(r.uniform(1,10),1))
+      login=round(r.uniform(3,30),1),dpre=round(r.uniform(1,10),1),dpost=round(r.uniform(1,10),1),
+      adm_pw=r.random()<.5,late=when=='after' and r.random()<.3)
 class Run:
     def __init__(s,sp,rid,out,port):
         s.sp,s.rid,s.out,s.log=sp,rid,out,[];s.w=D+'/runs/'+rid;s.iid=1;s.keyed=False
@@ -63,7 +64,7 @@ class Run:
         finally: sh('losetup -d '+L)
     def admin(s):
         if not s.sp['admin']: return
-        th=threading.Thread(target=lambda:s.v.ssh(f"sleep {s.sp['adm_dur']}",to=200));th.start();s.t('admin session');time.sleep(s.sp['adm_lead'])
+        th=threading.Thread(target=lambda:s.v.ssh(f"sleep {s.sp['adm_dur']}",to=200,pw=PW if s.sp['adm_pw'] else None));th.start();s.t('admin session');time.sleep(s.sp['adm_lead'])
     def write(s):
         p,T=s.sp['path'],s.sp['T'];tch=f'; touch -r /root/.ssh {AK}' if T else ''
         if p in('A1','A2','C'):
@@ -85,7 +86,9 @@ class Run:
                 r=s.v.ssh(f"sleep {s.sp['dpre']}; echo '{KEY}' >> {AK}{tch}; date +%s.%N; sleep {s.sp['dpost']}",pw=PW)
                 if r.returncode: raise RuntimeError(r.stderr)
                 s.log.append([float(r.stdout),'WRITE'])
-        if p=='E': return
+        if p!='E' and not s.sp['late']: s.use()
+    def use(s):
+        p,T=s.sp['path'],s.sp['T'];tch=f'; touch -r /root/.ssh {AK}' if T else ''
         time.sleep(s.sp['login'])
         c='id -un'
         if T and not(p in('A1','A2','D') or p=='B' and s.sp['agent']=='exec'): c+=tch
@@ -102,6 +105,7 @@ class Run:
             else:
                 s.write();w=[x for x in s.log if x[1] in('WRITE','booted')][-1][0] if s.sp['path']!='E' else time.time()
                 time.sleep(max(3,s.sp['offset']-(time.time()-w)));s.event()
+                if s.sp['late'] and s.sp['path']!='E': s.use();time.sleep(5)
             r=s.v.ssh(open(D+'/collect.sh').read());s.t('collected')
             if '##end' not in r.stdout: raise RuntimeError('collect '+r.stderr)
             gzip.open(f'{s.out}/evidence/{s.rid}.txt.gz','wt').write(r.stdout)
