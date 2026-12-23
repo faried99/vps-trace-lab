@@ -1,0 +1,12 @@
+1009,A2,1,22,G,before
+1019,C,0,22,P,before
+1029,A2,2,24,G,after
+1039,A2,0,24,P,after
+1049,A1,1,22,P,before
+1059,A2,2,24,G,before
+1069,B,0,24,F,before
+1079,D,1,22,F,before
+1089,B,1,22,F,after
+1099,C,2,24,P,after
+1109,A1,2,22,I,after
+1119,A2,1,24,F,after
