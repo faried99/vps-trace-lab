@@ -13,7 +13,7 @@ class Proc:
             time.sleep(.3)
 class PVM:
     def __init__(s,vmid): s.id=vmid;s.ip=f'10.9.0.{vmid-100}';s.r=f'/tmp/{vmid}';s.p=Proc(s)
-    def start(s): sh(f'qm start {s.id}');s.t0=time.time()
+    def start(s): sh(f'qm start {s.id} --timeout 300');s.t0=time.time()
     def stop(s): sh(f'qm stop {s.id}')
     def shutdown(s,to=240): sh(f'qm monitor {s.id}','system_powerdown\n');s.p.wait(to)
     def raw(s,c,a):
@@ -42,10 +42,10 @@ class PRun(run.Run):
         s.sp,s.rid,s.out,s.log=sp,rid,out,[];s.w=D+'/runs/'+rid;s.iid=1;s.keyed=False;i=s.id=vmid;s.v=PVM(i)
         s.start0,s.size=[int(open(f'{D}/img/{x}{sp["os"]}').read()) for x in('start','size')]
         d=f'/var/lib/vz/images/{i}';s.disk=f'{d}/vm-{i}-disk-0.raw';s.drop()
-        sh(f'qm create {i} --name tenant --memory 768 --cores 1 --cpu host --ostype l26 --agent 1 --scsihw virtio-scsi-pci --net0 virtio,bridge=vmbr0 --args "-serial file:/tmp/{i}.log"')
+        sh(f'qm create {i} --name tenant --memory 768 --balloon 0 --cores 1 --cpu host --vga none --tablet 0 --ostype l26 --agent 1 --scsihw virtio-scsi-pci --net0 virtio,bridge=vmbr0 --args "-serial file:/tmp/{i}.log"')
         sh(f'mkdir -p {d}; cp --sparse=always {D}/img/b{sp["os"]}.raw {s.disk}')
         open(s.w+'.keys','w').write(open(D+'/seed/collector.pub').read())
-        sh(f'qm set {i} --scsi0 local:{i}/vm-{i}-disk-0.raw --boot order=scsi0 --scsi1 local:cloudinit --ciuser root --cipassword {PW} --ciupgrade 0 --ipconfig0 ip=10.9.0.{i-100}/16,gw=10.9.255.254 --nameserver 10.9.255.254 --sshkeys {s.w}.keys')
+        sh(f'qm set {i} --scsi0 local:{i}/vm-{i}-disk-0.raw,cache=unsafe --boot order=scsi0 --scsi1 local:cloudinit --ciuser root --cipassword {PW} --ciupgrade 0 --ipconfig0 ip=10.9.0.{i-100}/16,gw=10.9.255.254 --nameserver 10.9.255.254 --sshkeys {s.w}.keys')
     def drop(s): subprocess.run(f'qm stop {s.id}; qm destroy {s.id} --purge; rm -rf /var/lib/vz/images/{s.id}',shell=True,capture_output=True)
     def seed(s,newid):
         s.iid+=newid
