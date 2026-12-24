@@ -1,0 +1,40 @@
+name: pve
+on:
+  push: {paths: [pve/trigger.json]}
+permissions: {contents: write}
+jobs:
+  conf:
+    runs-on: ubuntu-24.04
+    outputs: {kind: "${{ steps.c.outputs.kind }}", shards: "${{ steps.c.outputs.shards }}", n: "${{ steps.c.outputs.n }}", par: "${{ steps.c.outputs.par }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: python3 -c "import json;d=json.load(open('pve/trigger.json'));print('kind='+d['kind']);print('par=%d'%d['par']);print('n=%d'%d['n']);print('shards='+json.dumps(list(range(d['n']))))" >> $GITHUB_OUTPUT
+  run:
+    needs: conf
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy: {fail-fast: false, matrix: {shard: "${{ fromJSON(needs.conf.outputs.shards) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils cloud-guest-utils sshpass e2fsprogs fdisk
+          ls -l /dev/kvm; cat /sys/module/kvm_*/parameters/nested; nproc; free -g; df -h . /mnt
+          sudo bash setup.sh
+      - run: sudo bash pve/host.sh
+      - run: |
+          python3 pve/plan.py ${{ needs.conf.outputs.kind }} ${{ matrix.shard }} ${{ needs.conf.outputs.n }} > list.txt
+          P="sudo pvehost/p"
+          $P 'mkdir -p /root/lab; ip link add vmbr0 type bridge; ip addr add 10.9.255.254/16 dev vmbr0; ip link set vmbr0 up; pvesm set local --content images,iso,vztmpl,snippets,backup'
+          sudo tar cS img/b22.raw img/b24.raw img/start* img/size* seed run.py vm.py collect.sh pve list.txt | $P 'tar xS -C /root/lab'
+          $P "cd /root/lab; cat -n list.txt | xargs -P ${{ needs.conf.outputs.par }} -L 1 sh -c 'python3 pve/pverun.py out \$((101+\$0)) \$1'"
+      - if: always()
+        env: {B: "results/pve-${{ needs.conf.outputs.kind }}-${{ github.run_number }}-${{ matrix.shard }}"}
+        run: |
+          mkdir -p r && cp pvehost/install.log pvehost/image.sha512 pvehost/console.log img/*.log list.txt r/ || true
+          P="sudo pvehost/p"; $P 'pveversion -v; uname -r; lscpu | head -20; journalctl -p warning --no-pager | tail -60; dpkg -l | grep -E "e2fsprogs|util-linux "' > r/host.txt || true
+          $P 'cd /root/lab; tar c out' | tar x -C r || true
+          echo ${{ github.sha }} >> r/host.txt
+          sudo chown -R $USER r; cd r; git init -q -b "$B"; git config user.name lab-bot; git config user.email lab-bot@users.noreply.github.com
+          git add -A; git commit -qm "Results $B"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/$B"
