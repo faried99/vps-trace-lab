@@ -1,0 +1,48 @@
+6.12.122+deb13-cloud-amd64
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V45 96-Core Processor
+CPU family:                              26
+Model:                                   2
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5192.24
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm avx512_vp2intersect arch_capabilities
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               256 KiB (4 instances)
+Dec 24 00:30:55 localhost kernel: Speculative Return Stack Overflow: IBPB-extending microcode not applied!
+Dec 24 00:30:55 localhost kernel: Speculative Return Stack Overflow: WARNING: See https://kernel.org/doc/html/latest/admin-guide/hw-vuln/srso.html for mitigation options.
+Dec 24 00:30:55 localhost kernel: amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+                                  Please enable it if your BIOS has the CPPC option.
+Dec 24 00:30:55 localhost kernel: amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+Dec 24 00:30:55 localhost kernel: GPT:Primary header thinks Alt. header is not at the end of the disk.
+Dec 24 00:30:55 localhost kernel: GPT:6291455 != 125829119
+Dec 24 00:30:55 localhost kernel: GPT:Alternate GPT header not at the end of the disk.
+Dec 24 00:30:55 localhost kernel: GPT:6291455 != 125829119
+Dec 24 00:30:55 localhost kernel: GPT: Use GNU Parted to correct GPT errors.
+Dec 24 00:30:55 localhost kernel: ata3.00: LPM support broken, forcing max_power
+Dec 24 00:30:55 localhost kernel: ata3.00: LPM support broken, forcing max_power
+Dec 24 00:30:55 localhost systemd-ssh-generator[326]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 00:30:55 localhost (sd-exec-[316]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 00:30:57 pve (sd-exec-[721]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 00:30:57 pve systemd-ssh-generator[733]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 00:31:11 pve kernel: kauditd_printk_skb: 97 callbacks suppressed
+Dec 24 00:31:11 pve systemd-ssh-generator[1586]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 00:31:11 pve (sd-exec-[1572]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 00:31:12 pve (sd-exec-[1725]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 00:31:12 pve systemd-ssh-generator[1738]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 00:31:12 pve systemd-ssh-generator[1797]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 00:31:12 pve (sd-exec-[1784]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 00:31:13 pve kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+ii  e2fsprogs                              1.47.2-3+b12                         amd64        ext2/ext3/ext4 file system utilities
+ii  util-linux                             2.41.5-0+deb13u1                     amd64        miscellaneous system utilities
+90bbbc042c4724f0d8ef4f077c43ef8c0d47cd28
