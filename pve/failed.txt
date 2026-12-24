@@ -1,0 +1,22 @@
+# main Proxmox VE list, runs that failed for technical reasons, and the seed of the repeat
+50003,A1,2,24,I,after -> 60000
+50023,D,1,24,P,before -> 60001
+50026,B,0,24,I,before -> 60002
+50038,B,1,24,F,after -> 60003
+50040,D,1,24,F,before -> 60004
+50050,A1,2,24,G,before -> 60005
+50053,A2,0,24,P,before -> 60006
+50056,A2,2,24,I,after -> 60007
+50058,B,0,22,I,before -> 60008
+50060,A1,0,22,I,before -> 60009
+50063,D,2,22,P,before -> 60010
+50066,B,1,22,F,before -> 60011
+50068,A1,2,24,F,after -> 60012
+50070,B,1,24,P,after -> 60013
+50073,D,2,24,P,after -> 60014
+50076,A1,1,22,G,after -> 60015
+50078,D,2,22,F,before -> 60016
+50080,A2,0,22,F,before -> 60017
+50083,A1,1,24,G,after -> 60018
+50086,C,2,22,G,before -> 60019
+50088,B,2,24,I,before -> 60020
