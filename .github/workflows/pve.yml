@@ -23,7 +23,7 @@ jobs:
           sudo bash setup.sh
       - run: sudo bash pve/${{ needs.conf.outputs.mode }}.sh
       - run: |
-          python3 pve/plan.py ${{ needs.conf.outputs.kind }} ${{ matrix.shard }} ${{ needs.conf.outputs.n }} > list.txt
+          if [ ${{ needs.conf.outputs.kind }} = rerun ]; then awk 'NR%${{ needs.conf.outputs.n }}==${{ matrix.shard }}' pve/rerun.txt > list.txt; else python3 pve/plan.py ${{ needs.conf.outputs.kind }} ${{ matrix.shard }} ${{ needs.conf.outputs.n }} > list.txt; fi
           P="sudo pvehost/p"
           $P 'mkdir -p /root/lab; ip link add vmbr0 type bridge; ip addr add 10.9.255.254/16 dev vmbr0; ip link set vmbr0 up; pvesm set local --content images,iso,vztmpl,snippets,backup'
           sudo tar cS img/b22.raw img/b24.raw img/start* img/size* seed run.py vm.py collect.sh pve list.txt | $P 'tar xS -C /root/lab'
