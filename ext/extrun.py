@@ -39,6 +39,10 @@ class X(run.Run):
     def key(s):
         p=s.sp['path']
         if p in('A1','A2'):
+            if p=='A2' and s.sp['event']=='F':
+                L=sh(f'losetup -f --show --sizelimit {s.size*512} -o {s.start0*512} {s.disk}')
+                try: sh(f'e2fsck -p -E journal_only {L} || [ $? -eq 1 ]')
+                finally: sh('losetup -d '+L)
             s.offline()
             if s.sp['trace']=='mtime-install':
                 L=sh(f'losetup -f --show --sizelimit {s.size*512} -o {s.start0*512} {s.disk}')
