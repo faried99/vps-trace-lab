@@ -51,8 +51,11 @@ class PRun(run.Run):
         s.iid+=newid
         if s.keyed: open(s.w+'.keys','w').write(open(D+'/seed/collector.pub').read()+KEY+'\n');sh(f'qm set {s.id} --sshkeys {s.w}.keys')
         else: sh(f'qm set {s.id} --nameserver 10.9.255.{s.iid}')
+    def deploy(s):
+        # First boot applies the Proxmox cloud-init data to the image. The run starts from the next boot, as in run.py.
+        s.boot();s.v.shutdown(240);s.log=[]
     def go(s):
-        r=super().go()
+        s.deploy();r=super().go()
         if r!='ok': subprocess.run(f'cp /tmp/{s.id}.log {s.out}/{s.rid}.console',shell=True)
         s.drop();return r
 if __name__=='__main__':
