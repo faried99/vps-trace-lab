@@ -1,0 +1,32 @@
+name: adv
+on:
+  push: {paths: [adv/trigger.json]}
+permissions: {contents: write}
+jobs:
+  conf:
+    runs-on: ubuntu-24.04
+    outputs: {kind: "${{ steps.c.outputs.kind }}", shards: "${{ steps.c.outputs.shards }}", n: "${{ steps.c.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: python3 -c "import json;d=json.load(open('adv/trigger.json'));print('kind='+d['kind']);print('n=%d'%d['n']);print('shards='+json.dumps(list(range(d['n']))))" >> $GITHUB_OUTPUT
+  run:
+    needs: conf
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {shard: "${{ fromJSON(needs.conf.outputs.shards) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils cloud-guest-utils sshpass e2fsprogs fdisk
+          ls -l /dev/kvm; nproc; qemu-system-x86_64 --version
+          time sudo bash setup.sh
+      - run: python3 -c "import json;r=json.load(open('adv/trigger.json'))['reps'];print('\n'.join([f'{n},{k}' for k in r for n in range(1,16)][${{ matrix.shard }}::${{ needs.conf.outputs.n }}]))" > list.txt; cat -n list.txt | xargs -P 5 -L 1 sh -c 'sudo python3 adv/advrun.py out $((5300+$0)) $1'
+      - if: always()
+        env: {B: "results/adv-${{ needs.conf.outputs.kind }}-${{ github.run_number }}-${{ matrix.shard }}"}
+        run: |
+          mkdir -p r && cp -r out r/out && cp img/*.log runs/prep*.log list.txt r/ || true
+          (lscpu | head -20; qemu-system-x86_64 --version; uname -r; ls -l /dev/kvm; echo ${{ github.sha }}) > r/host.txt
+          sudo chown -R $USER r; cd r; git init -q -b "$B"; git config user.name lab-bot; git config user.email lab-bot@users.noreply.github.com
+          git add -A; git commit -qm "Results $B"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/$B"
