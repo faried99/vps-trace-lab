@@ -1,0 +1,34 @@
+Image resized.
+CHANGED: partition=1 start=2099200 old: size=5240799 end=7339998 new: size=7116767 end=9215966
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+cloudimg-rootfs: 15970/327680 files (0.1% non-contiguous), 149708/655099 blocks
+resize2fs 1.47.0 (5-Feb-2023)
+Resizing the filesystem on /dev/loop0 to 889595 (4k) blocks.
+The filesystem on /dev/loop0 is now 889595 (4k) blocks long.
+
+Disk img/b24.raw: 4.39 GiB, 4718592000 bytes, 9216000 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 0D14E6B8-C057-4FFD-A198-6CA0DFBF1BB4
+
+Device          Start     End Sectors  Size Type
+img/b24.raw1  2099200 9215966 7116767  3.4G Linux filesystem
+img/b24.raw14    2048   10239    8192    4M BIOS boot
+img/b24.raw15   10240  227327  217088  106M EFI System
+img/b24.raw16  227328 2097152 1869825  913M Linux extended boot
+
+Partition table entries are not in disk order.
+Setting up qemu-guest-agent (1:8.2.2+ds-0ubuntu1.20) ...
+Running in chroot, ignoring request.
+invoke-rc.d: policy-rc.d denied execution of start.
+Running in chroot, ignoring request.
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+tune2fs 1.47.0 (5-Feb-2023)
+Setting current mount count to 0

@@ -1,0 +1,147 @@
+proxmox-ve: 9.3.0 (running kernel: 7.0.14-36-pve)
+pve-manager: 9.3.1 (running version: 9.3.1/4cbab754a7da645d)
+proxmox-kernel-helper: 9.2.3
+proxmox-kernel-7.0: 7.0.14-36
+proxmox-kernel-7.0.14-36-pve-signed: 7.0.14-36
+ceph-fuse: 19.2.6-pve4
+corosync: 3.2.0-pve1
+criu: 4.1.1-1
+frr-pythontools: 10.6.1-1+pve3
+ifupdown2: 3.3.0-1+pmx14
+libjs-extjs: 7.0.0-9
+libproxmox-acme-perl: 1.7.3
+libproxmox-backup-qemu0: 2.0.4
+libproxmox-rs-perl: 0.4.4
+libpve-access-control: 9.2.6
+libpve-apiclient-perl: 3.4.3
+libpve-cluster-api-perl: 9.1.18
+libpve-cluster-perl: 9.1.18
+libpve-common-perl: 9.2.16
+libpve-guest-common-perl: 6.0.15
+libpve-http-server-perl: 6.0.7
+libpve-network-perl: 1.6.16
+libpve-notify-perl: 9.1.18
+libpve-rs-perl: 0.16.9
+libpve-storage-perl: 9.1.26
+libspice-server1: 0.15.2-1+b1
+lvm2: 2.03.31-2+pmx1
+lxc-pve: 7.0.0-3
+lxcfs: 7.0.0-pve1
+novnc-pve: 1.7.0-3
+proxmox-backup-client: 4.2.16-2
+proxmox-backup-file-restore: 4.2.16-2
+proxmox-backup-restore-image: 1.1.0
+proxmox-enterprise-support-keyring: 1.2
+proxmox-firewall: 1.2.7
+proxmox-kernel-helper: 9.2.3
+proxmox-mail-forward: 1.2.1
+proxmox-mini-journalreader: 1.7
+proxmox-offline-mirror-helper: 0.8.0
+proxmox-widget-toolkit: 5.2.24
+pve-cluster: 9.1.18
+pve-container: 6.1.30
+pve-docs: 9.3.1
+pve-edk2-firmware: not correctly installed
+pve-esxi-import-tools: 1.0.1
+pve-firewall: 6.0.9
+pve-firmware: 3.18-10
+pve-ha-manager: 5.2.8
+pve-i18n: 3.12.3
+pve-notify-worker: 1.2.1
+pve-qemu-kvm: 11.1.3-5
+pve-xtermjs: 6.0.0-4
+qemu-server: 9.2.26
+smartmontools: 7.5-pve2
+spiceterm: 3.4.3
+swtpm: 0.10.2+pve3
+vncterm: 1.9.3
+zfsutils-linux: 2.4.4-pve1
+7.0.14-36-pve
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V45 96-Core Processor
+CPU family:                              26
+Model:                                   2
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5192.24
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm avx512_vp2intersect arch_capabilities
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               256 KiB (4 instances)
+BOOT_IMAGE=/boot/vmlinuz-7.0.14-36-pve root=PARTUUID=fa6159d0-1def-4585-9286-ac4187b0fdcd ro console=tty0 console=ttyS0,115200 earlyprintk=ttyS0,115200 consoleblank=0 mitigations=off
+ii  proxmox-ve                             9.3.0                                all          Proxmox Virtual Environment
+ii  pve-manager                            9.3.1                                all          Proxmox Virtual Environment Management Tools
+ii  pve-qemu-kvm                           11.1.3-5                             amd64        Full virtualization on x86 hardware
+ii  qemu-server                            9.2.26                               amd64        Qemu Server Tools
+Dec 24 05:12:50 pve systemd-ssh-generator[10312]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:50 pve (sd-exec-[10300]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:50 pve systemd-ssh-generator[10392]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:50 pve (sd-exec-[10380]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:51 pve (sd-exec-[10559]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:51 pve systemd-ssh-generator[10571]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:52 pve systemd-ssh-generator[10632]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:52 pve (sd-exec-[10620]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:52 pve systemd-ssh-generator[10730]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:52 pve (sd-exec-[10717]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:53 pve systemd-ssh-generator[10994]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:53 pve (sd-exec-[10982]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:53 pve systemd-ssh-generator[11090]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:53 pve (sd-exec-[11078]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:54 pve systemd-ssh-generator[11149]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:54 pve (sd-exec-[11136]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:54 pve systemd-ssh-generator[11208]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:54 pve (sd-exec-[11196]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:54 pve systemd-ssh-generator[11252]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:54 pve (sd-exec-[11240]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:54 pve systemd-ssh-generator[11296]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:54 pve (sd-exec-[11283]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:54 pve systemd-ssh-generator[11356]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:54 pve (sd-exec-[11344]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:12:55 pve systemd-ssh-generator[11415]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:12:55 pve (sd-exec-[11403]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:04 pve systemd-ssh-generator[16199]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:04 pve (sd-exec-[16188]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:04 pve systemd[1]: rrdcached.socket: Socket service rrdcached.service already active, refusing.
+Dec 24 05:13:04 pve systemd[1]: Failed to listen on rrdcached.socket - sockets activating rrdcached.
+Dec 24 05:13:05 pve systemd-ssh-generator[16264]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:05 pve (sd-exec-[16253]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:05 pve (sd-exec-[16310]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:05 pve systemd-ssh-generator[16321]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:05 pve systemd-ssh-generator[16379]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:05 pve (sd-exec-[16368]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:06 pve systemd-ssh-generator[16448]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:06 pve (sd-exec-[16437]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:06 pve systemd-ssh-generator[16515]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:06 pve (sd-exec-[16502]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:06 pve systemd-ssh-generator[16565]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:06 pve (sd-exec-[16554]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:06 pve systemd-ssh-generator[16615]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:06 pve (sd-exec-[16604]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:08 pve pve-ha-lrm[16644]: unable to write lrm status file - unable to open file '/etc/pve/nodes/pve/lrm_status.tmp.16644' - No such file or directory
+Dec 24 05:13:08 pve systemd-ssh-generator[16684]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:08 pve (sd-exec-[16673]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:08 pve kernel: kauditd_printk_skb: 8 callbacks suppressed
+Dec 24 05:13:08 pve systemd-ssh-generator[16754]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:08 pve (sd-exec-[16743]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:10 pve (sd-exec-[16811]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 05:13:10 pve systemd-ssh-generator[16822]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 05:13:13 pve pvecm[16902]: got inotify poll request in wrong process - disabling inotify
+Dec 24 05:13:15 pve postfix/postfix-script[17135]: warning: not owned by root: /var/spool/postfix/etc/resolv.conf
+Dec 24 05:13:38 pve qm[17353]: unable to find configuration file for VM 102 on node 'pve'
+Dec 24 05:13:38 pve qm[17352]: <root@pam> end task UPID:pve:000043C9:00003296:6B2CAA02:qmstop:102:root@pam: unable to find configuration file for VM 102 on node 'pve'
+Dec 24 05:13:59 pve kernel: kvm: kvm [17406]: vcpu0, guest rIP: 0xffffffffa52c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 05:15:27 pve kernel: kvm: kvm [17701]: vcpu0, guest rIP: 0xffffffff8a2c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 05:17:14 pve kernel: kvm: kvm [18037]: vcpu0, guest rIP: 0xffffffffa90c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 05:21:25 pve kernel: kvm: kvm [18742]: vcpu0, guest rIP: 0xffffffff82ec89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+ii  e2fsprogs                              1.47.2-3+b12                         amd64        ext2/ext3/ext4 file system utilities
+ii  util-linux                             2.41.5-0+deb13u1                     amd64        miscellaneous system utilities
+1adcb7aec448d456e1c2246ac6113ed447c22b1b
