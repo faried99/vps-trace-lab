@@ -1,0 +1,9 @@
+50007,C,1,22,P,before
+50017,A2,2,22,P,after
+50027,A2,2,24,G,before
+50037,A1,0,22,G,before
+50047,D,0,22,G,after
+50057,C,0,24,G,before
+50067,A1,0,22,P,before
+50077,C,1,22,F,after
+50087,D,1,22,G,after
