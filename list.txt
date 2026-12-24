@@ -1,0 +1,8 @@
+41000,A2,1,24,F,after
+41002,D,2,22,P,after
+41004,B,1,24,F,before
+41006,A2,2,22,I,before
+41008,D,0,22,G,after
+41010,A1,0,24,G,after
+41012,A1,1,24,I,before
+41014,C,0,24,P,before

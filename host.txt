@@ -1,0 +1,150 @@
+proxmox-ve: 9.3.0 (running kernel: 7.0.0-1018-aws)
+pve-manager: 9.3.1 (running version: 9.3.1/4cbab754a7da645d)
+proxmox-kernel-helper: 9.2.3
+proxmox-kernel-7.3: 7.3.9-1
+proxmox-kernel-7.3.9-1-pve-signed: 7.3.9-1
+proxmox-kernel-7.0: 7.0.14-36
+proxmox-kernel-7.0.14-36-pve-signed: 7.0.14-36
+ceph-fuse: 19.2.6-pve4
+corosync: 3.2.0-pve1
+criu: 4.1.1-1
+frr-pythontools: 10.6.1-1+pve3
+ifupdown: residual config
+ifupdown2: 3.3.0-1+pmx14
+libjs-extjs: 7.0.0-9
+libproxmox-acme-perl: 1.7.3
+libproxmox-backup-qemu0: 2.0.4
+libproxmox-rs-perl: 0.4.4
+libpve-access-control: 9.2.6
+libpve-apiclient-perl: 3.4.3
+libpve-cluster-api-perl: 9.1.18
+libpve-cluster-perl: 9.1.18
+libpve-common-perl: 9.2.16
+libpve-guest-common-perl: 6.0.15
+libpve-http-server-perl: 6.0.7
+libpve-network-perl: 1.6.16
+libpve-notify-perl: 9.1.18
+libpve-rs-perl: 0.16.9
+libpve-storage-perl: 9.1.26
+libspice-server1: 0.15.2-1+b1
+lvm2: 2.03.31-2+pmx1
+lxc-pve: 7.0.0-3
+lxcfs: 7.0.0-pve1
+novnc-pve: 1.7.0-3
+proxmox-backup-client: 4.2.16-2
+proxmox-backup-file-restore: 4.2.16-2
+proxmox-backup-restore-image: 1.1.0
+proxmox-enterprise-support-keyring: 1.2
+proxmox-firewall: 1.2.7
+proxmox-kernel-helper: 9.2.3
+proxmox-mail-forward: 1.2.1
+proxmox-mini-journalreader: 1.7
+proxmox-offline-mirror-helper: 0.8.0
+proxmox-widget-toolkit: 5.2.24
+pve-cluster: 9.1.18
+pve-container: 6.1.30
+pve-docs: 9.3.1
+pve-edk2-firmware: not correctly installed
+pve-esxi-import-tools: 1.0.1
+pve-firewall: 6.0.9
+pve-firmware: 3.18-10
+pve-ha-manager: 5.2.8
+pve-i18n: 3.12.3
+pve-notify-worker: 1.2.1
+pve-qemu-kvm: 11.1.3-5
+pve-xtermjs: 6.0.0-4
+qemu-server: 9.2.26
+smartmontools: 7.5-pve2
+spiceterm: 3.4.3
+swtpm: 0.10.2+pve3
+vncterm: 1.9.3
+zfsutils-linux: 2.4.4-pve1
+7.0.0-1018-aws
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) 6975P-C
+CPU family:                              6
+Model:                                   173
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5400.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+BOOT_IMAGE=/vmlinuz-7.0.0-1018-aws root=UUID=f0db8c1a-eb76-436a-b6aa-284cbddabaf2 ro console=tty1 console=ttyS0 nvme_core.io_timeout=4294967295 rootflags=nobarrier,data=writeback,journal_async_commit,commit=30
+ii  proxmox-ve                           9.3.0                                all          Proxmox Virtual Environment
+ii  pve-manager                          9.3.1                                all          Proxmox Virtual Environment Management Tools
+ii  pve-qemu-kvm                         11.1.3-5                             amd64        Full virtualization on x86 hardware
+ii  qemu-server                          9.2.26                               amd64        Qemu Server Tools
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:18:50 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:19:01 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:19:10 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:19:20 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:19:30 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:19:40 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:19:50 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:20:00 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:20:10 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:20:20 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:20:30 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:20:40 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:20:50 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:21:00 pve pve-firewall[19217]: status update error: modprobe: FATAL: Module ip6_tables not found in directory /lib/modules/7.0.0-1018-aws
+                                         ip6tables-restore v1.8.11 (legacy): ip6tables-restore: unable to initialize table 'filter'
+                                         Error occurred at line: 1
+                                         iptables_restore_cmdlist: Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Dec 24 02:21:06 pve sshd-session[26905]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+ii  e2fsprogs                            1.47.2-3+b12                         amd64        ext2/ext3/ext4 file system utilities
+ii  util-linux                           2.41.5-0+deb13u1                     amd64        miscellaneous system utilities
+dd827ca4fb531fe2d6c7e23a6fe90078c99871b5
