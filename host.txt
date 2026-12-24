@@ -1,0 +1,147 @@
+proxmox-ve: 9.3.0 (running kernel: 7.0.14-36-pve)
+pve-manager: 9.3.1 (running version: 9.3.1/4cbab754a7da645d)
+proxmox-kernel-helper: 9.2.3
+proxmox-kernel-7.0: 7.0.14-36
+proxmox-kernel-7.0.14-36-pve-signed: 7.0.14-36
+ceph-fuse: 19.2.6-pve4
+corosync: 3.2.0-pve1
+criu: 4.1.1-1
+frr-pythontools: 10.6.1-1+pve3
+ifupdown2: 3.3.0-1+pmx14
+libjs-extjs: 7.0.0-9
+libproxmox-acme-perl: 1.7.3
+libproxmox-backup-qemu0: 2.0.4
+libproxmox-rs-perl: 0.4.4
+libpve-access-control: 9.2.6
+libpve-apiclient-perl: 3.4.3
+libpve-cluster-api-perl: 9.1.18
+libpve-cluster-perl: 9.1.18
+libpve-common-perl: 9.2.16
+libpve-guest-common-perl: 6.0.15
+libpve-http-server-perl: 6.0.7
+libpve-network-perl: 1.6.16
+libpve-notify-perl: 9.1.18
+libpve-rs-perl: 0.16.9
+libpve-storage-perl: 9.1.26
+libspice-server1: 0.15.2-1+b1
+lvm2: 2.03.31-2+pmx1
+lxc-pve: 7.0.0-3
+lxcfs: 7.0.0-pve1
+novnc-pve: 1.7.0-3
+proxmox-backup-client: 4.2.16-2
+proxmox-backup-file-restore: 4.2.16-2
+proxmox-backup-restore-image: 1.1.0
+proxmox-enterprise-support-keyring: 1.2
+proxmox-firewall: 1.2.7
+proxmox-kernel-helper: 9.2.3
+proxmox-mail-forward: 1.2.1
+proxmox-mini-journalreader: 1.7
+proxmox-offline-mirror-helper: 0.8.0
+proxmox-widget-toolkit: 5.2.24
+pve-cluster: 9.1.18
+pve-container: 6.1.30
+pve-docs: 9.3.1
+pve-edk2-firmware: not correctly installed
+pve-esxi-import-tools: 1.0.1
+pve-firewall: 6.0.9
+pve-firmware: 3.18-10
+pve-ha-manager: 5.2.8
+pve-i18n: 3.12.3
+pve-notify-worker: 1.2.1
+pve-qemu-kvm: 11.1.3-5
+pve-xtermjs: 6.0.0-4
+qemu-server: 9.2.26
+smartmontools: 7.5-pve2
+spiceterm: 3.4.3
+swtpm: 0.10.2+pve3
+vncterm: 1.9.3
+zfsutils-linux: 2.4.4-pve1
+7.0.14-36-pve
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 7763 64-Core Processor
+CPU family:                              25
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                4890.86
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm arch_capabilities
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               256 KiB (4 instances)
+BOOT_IMAGE=/boot/vmlinuz-7.0.14-36-pve root=PARTUUID=fa6159d0-1def-4585-9286-ac4187b0fdcd ro console=tty0 console=ttyS0,115200 earlyprintk=ttyS0,115200 consoleblank=0 mitigations=off
+ii  proxmox-ve                             9.3.0                                all          Proxmox Virtual Environment
+ii  pve-manager                            9.3.1                                all          Proxmox Virtual Environment Management Tools
+ii  pve-qemu-kvm                           11.1.3-5                             amd64        Full virtualization on x86 hardware
+ii  qemu-server                            9.2.26                               amd64        Qemu Server Tools
+Dec 24 02:44:31 pve pve-ha-lrm[16638]: unable to write lrm status file - unable to open file '/etc/pve/nodes/pve/lrm_status.tmp.16638' - No such file or directory
+Dec 24 02:44:31 pve systemd-ssh-generator[16678]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 02:44:31 pve (sd-exec-[16667]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 02:44:31 pve kernel: kauditd_printk_skb: 8 callbacks suppressed
+Dec 24 02:44:32 pve (sd-exec-[16737]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 02:44:32 pve systemd-ssh-generator[16748]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 02:44:35 pve (sd-exec-[16807]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 02:44:35 pve systemd-ssh-generator[16819]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 02:44:36 pve pve-ha-lrm[16638]: unable to write lrm status file - unable to open file '/etc/pve/nodes/pve/lrm_status.tmp.16638' - No such file or directory
+Dec 24 02:44:38 pve pvecm[16896]: got inotify poll request in wrong process - disabling inotify
+Dec 24 02:44:41 pve postfix/postfix-script[17148]: warning: not owned by root: /var/spool/postfix/etc/resolv.conf
+Dec 24 02:45:10 pve qm[17377]: unable to find configuration file for VM 103 on node 'pve'
+Dec 24 02:45:10 pve qm[17372]: <root@pam> end task UPID:pve:000043E1:00004212:6B2C8736:qmstop:103:root@pam: unable to find configuration file for VM 103 on node 'pve'
+Dec 24 02:45:11 pve qm[17379]: unable to find configuration file for VM 102 on node 'pve'
+Dec 24 02:45:11 pve qm[17371]: <root@pam> end task UPID:pve:000043E3:00004215:6B2C8737:qmstop:102:root@pam: unable to find configuration file for VM 102 on node 'pve'
+Dec 24 02:45:36 pve kernel: kvm: kvm [17505]: vcpu0, guest rIP: 0xffffffff8a008843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 02:45:39 pve kernel: kvm: kvm [17506]: vcpu0, guest rIP: 0xffffffff860c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 02:47:14 pve kernel: kvm: kvm [17843]: vcpu0, guest rIP: 0xffffffff93a08843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 02:48:18 pve kernel: kvm: kvm [18044]: vcpu0, guest rIP: 0xffffffff94ec89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 02:51:24 pve kernel: kvm: kvm [18603]: vcpu0, guest rIP: 0xffffffff97cc89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 02:52:58 pve kernel: kvm: kvm [18901]: vcpu0, guest rIP: 0xffffffff92a08843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 02:54:41 pve kernel: hrtimer: interrupt took 3035055 ns
+Dec 24 02:54:54 pve kernel: kvm: kvm [19276]: vcpu0, guest rIP: 0xffffffff828c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 02:55:39 pve qm[19532]: unable to find configuration file for VM 104 on node 'pve'
+Dec 24 02:55:39 pve qm[19504]: <root@pam> end task UPID:pve:00004C4C:0001376F:6B2C89AB:qmstop:104:root@pam: unable to find configuration file for VM 104 on node 'pve'
+Dec 24 02:57:00 pve kernel: kvm: kvm [19685]: vcpu0, guest rIP: 0xffffffffa6cc89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 02:58:14 pve qm[20034]: unable to find configuration file for VM 105 on node 'pve'
+Dec 24 02:58:14 pve qm[19981]: <root@pam> end task UPID:pve:00004E42:00017436:6B2C8A46:qmstop:105:root@pam: unable to find configuration file for VM 105 on node 'pve'
+Dec 24 03:00:56 pve kernel: kvm: kvm [20290]: vcpu0, guest rIP: 0xffffffffb5808843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:02:07 pve kernel: kvm: kvm [20757]: vcpu0, guest rIP: 0xffffffffb0ac89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:05:50 pve kernel: kvm: kvm [21736]: vcpu0, guest rIP: 0xffffffff8f608843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:08:49 pve qm[22751]: unable to find configuration file for VM 106 on node 'pve'
+Dec 24 03:08:49 pve qm[22676]: <root@pam> end task UPID:pve:000058DF:00026C3D:6B2C8CC1:qmstop:106:root@pam: unable to find configuration file for VM 106 on node 'pve'
+Dec 24 03:08:52 pve systemd-ssh-generator[22955]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 03:08:52 pve (sd-exec-[22944]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 03:09:27 pve kernel: kvm: kvm [23009]: vcpu0, guest rIP: 0xffffffffb2208843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:10:46 pve kernel: kvm: kvm [23187]: vcpu0, guest rIP: 0xffffffffa5608843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:14:18 pve kernel: kvm: kvm [23866]: vcpu0, guest rIP: 0xffffffffa7e08843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:17:17 pve kernel: kvm: kvm [24397]: vcpu0, guest rIP: 0xffffffffa2008843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:20:02 pve kernel: kvm: kvm [24882]: vcpu0, guest rIP: 0xffffffffa3408843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:22:19 pve qm[25410]: unable to find configuration file for VM 107 on node 'pve'
+Dec 24 03:22:19 pve qm[25407]: <root@pam> end task UPID:pve:00006342:0003A87B:6B2C8FEB:qmstop:107:root@pam: unable to find configuration file for VM 107 on node 'pve'
+Dec 24 03:23:15 pve kernel: kvm: kvm [25466]: vcpu0, guest rIP: 0xffffffffa4cc89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:23:35 pve pvestatd[16959]: closing with write buffer at /usr/share/perl5/IO/Multiplex.pm line 928.
+Dec 24 03:24:50 pve kernel: kvm: kvm [25652]: vcpu0, guest rIP: 0xffffffffaaa08843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:25:58 pve pvestatd[16959]: closing with write buffer at /usr/share/perl5/IO/Multiplex.pm line 928.
+Dec 24 03:30:23 pve qm[26765]: unable to find configuration file for VM 108 on node 'pve'
+Dec 24 03:30:23 pve qm[26611]: <root@pam> end task UPID:pve:0000688D:0004657F:6B2C91CF:qmstop:108:root@pam: unable to find configuration file for VM 108 on node 'pve'
+Dec 24 03:34:17 pve qm[27381]: unable to find configuration file for VM 109 on node 'pve'
+Dec 24 03:34:17 pve qm[27116]: <root@pam> end task UPID:pve:00006AF5:0004C0EA:6B2C92B9:qmstop:109:root@pam: unable to find configuration file for VM 109 on node 'pve'
+Dec 24 03:38:51 pve kernel: kvm: kvm [27755]: vcpu0, guest rIP: 0xffffffffad608843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:46:54 pve kernel: kvm: kvm [29042]: vcpu0, guest rIP: 0xffffffff99408843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 03:51:37 pve pvestatd[16959]: closing with write buffer at /usr/share/perl5/IO/Multiplex.pm line 928.
+Dec 24 03:53:39 pve qm[30534]: unable to find configuration file for VM 110 on node 'pve'
+Dec 24 03:53:39 pve qm[30355]: <root@pam> end task UPID:pve:00007746:000686CC:6B2C9742:qmstop:110:root@pam: unable to find configuration file for VM 110 on node 'pve'
+Dec 24 03:56:03 pve kernel: kvm: kvm [30131]: vcpu0, guest rIP: 0xffffffff83008843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 04:05:49 pve kernel: kvm: kvm [32116]: vcpu0, guest rIP: 0xffffffff86c08843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 04:06:58 pve pvestatd[16959]: closing with write buffer at /usr/share/perl5/IO/Multiplex.pm line 928.
+Dec 24 04:09:26 pve pvestatd[16959]: closing with write buffer at /usr/share/perl5/IO/Multiplex.pm line 928.
+Dec 24 04:09:48 pve pvestatd[16959]: closing with write buffer at /usr/share/perl5/IO/Multiplex.pm line 928.
+ii  e2fsprogs                              1.47.2-3+b12                         amd64        ext2/ext3/ext4 file system utilities
+ii  util-linux                             2.41.5-0+deb13u1                     amd64        miscellaneous system utilities
+578716d8a4f1678deba357d9221b8a79ad3967a6

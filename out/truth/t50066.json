@@ -1,0 +1,1 @@
+{"seed": 50066, "path": "B", "T": 1, "os": "22", "event": "F", "when": "before", "offset": 160, "agent": "sshadd", "ishut": "G", "off": 11.8, "admin": false, "adm_lead": 12.2, "adm_dur": 7.4, "login": 21.5, "dpre": 3.2, "dpost": 3.8, "adm_pw": true, "late": false, "rid": "t50066", "status": "FAIL TimeoutError('boot')", "log": []}
