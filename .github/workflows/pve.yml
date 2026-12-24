@@ -5,11 +5,11 @@ permissions: {contents: write}
 jobs:
   conf:
     runs-on: ubuntu-24.04
-    outputs: {kind: "${{ steps.c.outputs.kind }}", shards: "${{ steps.c.outputs.shards }}", n: "${{ steps.c.outputs.n }}", par: "${{ steps.c.outputs.par }}"}
+    outputs: {kind: "${{ steps.c.outputs.kind }}", shards: "${{ steps.c.outputs.shards }}", n: "${{ steps.c.outputs.n }}", par: "${{ steps.c.outputs.par }}", mode: "${{ steps.c.outputs.mode }}"}
     steps:
       - uses: actions/checkout@v4
       - id: c
-        run: python3 -c "import json;d=json.load(open('pve/trigger.json'));print('kind='+d['kind']);print('par=%d'%d['par']);print('n=%d'%d['n']);print('shards='+json.dumps(list(range(d['n']))))" >> $GITHUB_OUTPUT
+        run: python3 -c "import json;d=json.load(open('pve/trigger.json'));print('kind='+d['kind']);print('par=%d'%d['par']);print('mode='+d['mode']);print('n=%d'%d['n']);print('shards='+json.dumps(list(range(d['n']))))" >> $GITHUB_OUTPUT
   run:
     needs: conf
     runs-on: ubuntu-24.04
@@ -21,7 +21,7 @@ jobs:
           sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils cloud-guest-utils sshpass e2fsprogs fdisk
           ls -l /dev/kvm; cat /sys/module/kvm_*/parameters/nested; nproc; free -g; df -h . /mnt
           sudo bash setup.sh
-      - run: sudo bash pve/host.sh
+      - run: sudo bash pve/${{ needs.conf.outputs.mode }}.sh
       - run: |
           python3 pve/plan.py ${{ needs.conf.outputs.kind }} ${{ matrix.shard }} ${{ needs.conf.outputs.n }} > list.txt
           P="sudo pvehost/p"
@@ -31,8 +31,8 @@ jobs:
       - if: always()
         env: {B: "results/pve-${{ needs.conf.outputs.kind }}-${{ github.run_number }}-${{ matrix.shard }}"}
         run: |
-          mkdir -p r; sudo chmod a+r pvehost/console.log; cp pvehost/install.log pvehost/image.sha512 pvehost/console.log img/*.log list.txt r/ || true
-          P="sudo pvehost/p"; $P 'pveversion -v; uname -r; lscpu | head -20; cat /proc/cmdline; journalctl -p warning --no-pager | tail -60; dpkg -l | grep -E "e2fsprogs|util-linux "' > r/host.txt || true
+          mkdir -p r; sudo chmod a+r pvehost/console.log; cp pvehost/*.log pvehost/image.sha512 img/*.log list.txt r/ || true
+          P="sudo pvehost/p"; $P 'pveversion -v; uname -r; lscpu | head -20; cat /proc/cmdline; dpkg -l | grep -E "proxmox-ve|pve-manager|qemu-server|pve-qemu"; journalctl -p warning --no-pager | tail -60; dpkg -l | grep -E "e2fsprogs|util-linux "' > r/host.txt || true
           $P 'cd /root/lab; tar c out' | tar x -C r || true
           echo ${{ github.sha }} >> r/host.txt
           sudo chown -R $USER r; cd r; git init -q -b "$B"; git config user.name lab-bot; git config user.email lab-bot@users.noreply.github.com
