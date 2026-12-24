@@ -1,0 +1,9 @@
+50000,A2,1,24,I,before
+50010,A2,0,22,I,after
+50020,D,0,24,I,before
+50030,A1,2,22,F,after
+50040,D,1,24,F,before
+50050,A1,2,24,G,before
+50060,A1,0,22,I,before
+50070,B,1,24,P,after
+50080,A2,0,22,F,before
