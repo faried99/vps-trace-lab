@@ -42,6 +42,7 @@ echo 'postfix postfix/mailname string pve.lab.local' | debconf-set-selections
 echo 'grub-pc grub-pc/install_devices multiselect /dev/vda' | debconf-set-selections
 apt-get update -q; apt-get -yq -o Dpkg::Options::=--force-confold full-upgrade
 apt-get install -yq proxmox-default-kernel
+echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT mitigations=off"' > /etc/default/grub.d/90-lab.cfg; update-grub
 R
 ./p 'systemctl reboot' || true; sleep 15; up
 ./p bash -s <<'R' >> install.log 2>&1 || { tail -60 install.log; exit 1; }
