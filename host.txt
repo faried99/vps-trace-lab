@@ -1,0 +1,143 @@
+proxmox-ve: 9.3.0 (running kernel: 7.0.14-36-pve)
+pve-manager: 9.3.1 (running version: 9.3.1/4cbab754a7da645d)
+proxmox-kernel-helper: 9.2.3
+proxmox-kernel-7.0: 7.0.14-36
+proxmox-kernel-7.0.14-36-pve-signed: 7.0.14-36
+ceph-fuse: 19.2.6-pve4
+corosync: 3.2.0-pve1
+criu: 4.1.1-1
+frr-pythontools: 10.6.1-1+pve3
+ifupdown2: 3.3.0-1+pmx14
+libjs-extjs: 7.0.0-9
+libproxmox-acme-perl: 1.7.3
+libproxmox-backup-qemu0: 2.0.4
+libproxmox-rs-perl: 0.4.4
+libpve-access-control: 9.2.6
+libpve-apiclient-perl: 3.4.3
+libpve-cluster-api-perl: 9.1.18
+libpve-cluster-perl: 9.1.18
+libpve-common-perl: 9.2.16
+libpve-guest-common-perl: 6.0.15
+libpve-http-server-perl: 6.0.7
+libpve-network-perl: 1.6.16
+libpve-notify-perl: 9.1.18
+libpve-rs-perl: 0.16.9
+libpve-storage-perl: 9.1.26
+libspice-server1: 0.15.2-1+b1
+lvm2: 2.03.31-2+pmx1
+lxc-pve: 7.0.0-3
+lxcfs: 7.0.0-pve1
+novnc-pve: 1.7.0-3
+proxmox-backup-client: 4.2.16-2
+proxmox-backup-file-restore: 4.2.16-2
+proxmox-backup-restore-image: 1.1.0
+proxmox-enterprise-support-keyring: 1.2
+proxmox-firewall: 1.2.7
+proxmox-kernel-helper: 9.2.3
+proxmox-mail-forward: 1.2.1
+proxmox-mini-journalreader: 1.7
+proxmox-offline-mirror-helper: 0.8.0
+proxmox-widget-toolkit: 5.2.24
+pve-cluster: 9.1.18
+pve-container: 6.1.30
+pve-docs: 9.3.1
+pve-edk2-firmware: not correctly installed
+pve-esxi-import-tools: 1.0.1
+pve-firewall: 6.0.9
+pve-firmware: 3.18-10
+pve-ha-manager: 5.2.8
+pve-i18n: 3.12.3
+pve-notify-worker: 1.2.1
+pve-qemu-kvm: 11.1.3-5
+pve-xtermjs: 6.0.0-4
+qemu-server: 9.2.26
+smartmontools: 7.5-pve2
+spiceterm: 3.4.3
+swtpm: 0.10.2+pve3
+vncterm: 1.9.3
+zfsutils-linux: 2.4.4-pve1
+7.0.14-36-pve
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V74 80-Core Processor
+CPU family:                              25
+Model:                                   17
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5192.28
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               256 KiB (4 instances)
+BOOT_IMAGE=/boot/vmlinuz-7.0.14-36-pve root=PARTUUID=fa6159d0-1def-4585-9286-ac4187b0fdcd ro console=tty0 console=ttyS0,115200 earlyprintk=ttyS0,115200 consoleblank=0 mitigations=off
+Dec 24 01:19:17 pve systemd-ssh-generator[11254]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:17 pve (sd-exec-[11242]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:18 pve systemd-ssh-generator[11297]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:18 pve (sd-exec-[11285]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:18 pve systemd-ssh-generator[11358]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:18 pve (sd-exec-[11346]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:18 pve systemd-ssh-generator[11417]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:18 pve (sd-exec-[11405]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:30 pve systemd-ssh-generator[16201]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:30 pve (sd-exec-[16190]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:30 pve systemd[1]: rrdcached.socket: Socket service rrdcached.service already active, refusing.
+Dec 24 01:19:30 pve systemd[1]: Failed to listen on rrdcached.socket - sockets activating rrdcached.
+Dec 24 01:19:30 pve systemd-ssh-generator[16265]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:30 pve (sd-exec-[16254]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:30 pve systemd-ssh-generator[16321]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:30 pve (sd-exec-[16310]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:31 pve systemd-ssh-generator[16378]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:31 pve (sd-exec-[16367]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:31 pve systemd-ssh-generator[16452]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:31 pve (sd-exec-[16440]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:32 pve systemd-ssh-generator[16511]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:32 pve (sd-exec-[16499]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:32 pve (sd-exec-[16551]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:32 pve systemd-ssh-generator[16562]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:32 pve systemd-ssh-generator[16612]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:32 pve (sd-exec-[16601]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:34 pve pve-ha-lrm[16641]: unable to write lrm status file - unable to open file '/etc/pve/nodes/pve/lrm_status.tmp.16641' - No such file or directory
+Dec 24 01:19:34 pve systemd-ssh-generator[16681]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:34 pve (sd-exec-[16670]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:34 pve kernel: kauditd_printk_skb: 8 callbacks suppressed
+Dec 24 01:19:35 pve systemd-ssh-generator[16751]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:35 pve (sd-exec-[16740]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:37 pve systemd-ssh-generator[16819]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+Dec 24 01:19:37 pve (sd-exec-[16808]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+Dec 24 01:19:39 pve pvecm[16899]: got inotify poll request in wrong process - disabling inotify
+Dec 24 01:19:42 pve postfix/postfix-script[17151]: warning: not owned by root: /var/spool/postfix/etc/resolv.conf
+Dec 24 01:20:09 pve qm[17357]: unable to find configuration file for VM 103 on node 'pve'
+Dec 24 01:20:09 pve qm[17354]: <root@pam> end task UPID:pve:000043CD:000038FE:6B2C7349:qmstop:103:root@pam: unable to find configuration file for VM 103 on node 'pve'
+Dec 24 01:20:09 pve qm[17358]: unable to find configuration file for VM 102 on node 'pve'
+Dec 24 01:20:09 pve qm[17356]: <root@pam> end task UPID:pve:000043CE:00003900:6B2C7349:qmstop:102:root@pam: unable to find configuration file for VM 102 on node 'pve'
+Dec 24 01:20:41 pve kernel: kvm: kvm [17522]: vcpu0, guest rIP: 0xffffffff8b408843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:20:43 pve kernel: kvm: kvm [17499]: vcpu0, guest rIP: 0xffffffffac0c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:22:31 pve kernel: kvm: kvm [17896]: vcpu0, guest rIP: 0xffffffffa6c08843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:23:09 pve kernel: kvm: kvm [18014]: vcpu0, guest rIP: 0xffffffffaeac89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:25:22 pve kernel: kvm: kvm [18460]: vcpu0, guest rIP: 0xffffffffbaa08843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:26:46 pve kernel: kvm: kvm [18742]: vcpu0, guest rIP: 0xffffffffb34c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:27:43 pve qm[19008]: unable to find configuration file for VM 104 on node 'pve'
+Dec 24 01:27:43 pve qm[18982]: <root@pam> end task UPID:pve:00004A40:0000EA65:6B2C750F:qmstop:104:root@pam: unable to find configuration file for VM 104 on node 'pve'
+Dec 24 01:28:28 pve kernel: kvm: kvm [19087]: vcpu0, guest rIP: 0xffffffffa04c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:28:50 pve qm[19275]: unable to find configuration file for VM 105 on node 'pve'
+Dec 24 01:28:50 pve qm[19247]: <root@pam> end task UPID:pve:00004B4B:000104A1:6B2C7552:qmstop:105:root@pam: unable to find configuration file for VM 105 on node 'pve'
+Dec 24 01:30:15 pve kernel: kvm: kvm [19479]: vcpu0, guest rIP: 0xffffffff96e08843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:30:37 pve kernel: hrtimer: interrupt took 2981031 ns
+Dec 24 01:32:01 pve kernel: kvm: kvm [19827]: vcpu0, guest rIP: 0xffffffffaa408843 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:34:53 pve kernel: kvm: kvm [20328]: vcpu0, guest rIP: 0xffffffff9d0c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:36:40 pve qm[20726]: unable to find configuration file for VM 106 on node 'pve'
+Dec 24 01:36:40 pve qm[20723]: <root@pam> end task UPID:pve:000050F6:0001BC04:6B2C7728:qmstop:106:root@pam: unable to find configuration file for VM 106 on node 'pve'
+Dec 24 01:37:32 pve kernel: kvm: kvm [20870]: vcpu0, guest rIP: 0xffffffff826c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:40:37 pve kernel: kvm: kvm [21400]: vcpu0, guest rIP: 0xffffffffb22c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+Dec 24 01:44:16 pve kernel: kvm: kvm [22035]: vcpu0, guest rIP: 0xffffffff9a0c89b4 Unhandled WRMSR(0xc0010007) = 0xffff
+ii  e2fsprogs                              1.47.2-3+b12                         amd64        ext2/ext3/ext4 file system utilities
+ii  util-linux                             2.41.5-0+deb13u1                     amd64        miscellaneous system utilities
+17c66272be08758e942cdbe2b580b68ada2e0ad7
