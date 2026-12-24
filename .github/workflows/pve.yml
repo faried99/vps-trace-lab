@@ -31,7 +31,7 @@ jobs:
       - if: always()
         env: {B: "results/pve-${{ needs.conf.outputs.kind }}-${{ github.run_number }}-${{ matrix.shard }}"}
         run: |
-          mkdir -p r && cp pvehost/install.log pvehost/image.sha512 pvehost/console.log img/*.log list.txt r/ || true
+          mkdir -p r; sudo chmod a+r pvehost/console.log; cp pvehost/install.log pvehost/image.sha512 pvehost/console.log img/*.log list.txt r/ || true
           P="sudo pvehost/p"; $P 'pveversion -v; uname -r; lscpu | head -20; journalctl -p warning --no-pager | tail -60; dpkg -l | grep -E "e2fsprogs|util-linux "' > r/host.txt || true
           $P 'cd /root/lab; tar c out' | tar x -C r || true
           echo ${{ github.sha }} >> r/host.txt
