@@ -1,0 +1,9 @@
+50003,A1,2,24,I,after
+50013,C,2,24,I,after
+50023,D,1,24,P,before
+50033,A2,1,22,P,before
+50043,C,2,22,F,after
+50053,A2,0,24,P,before
+50063,D,2,22,P,before
+50073,D,2,24,P,after
+50083,A1,1,24,G,after
